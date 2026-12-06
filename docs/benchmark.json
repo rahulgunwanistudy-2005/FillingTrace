@@ -1,0 +1,41 @@
+{
+  "machine": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.11",
+    "cpu": "Apple M1",
+    "memory_gb": 8.0
+  },
+  "cold_extraction_excerpts": {
+    "runs": 20,
+    "median_ms": 10.11,
+    "min_ms": 10.06,
+    "max_ms": 16.91
+  },
+  "cold_extraction_full_originals": {
+    "runs": 5,
+    "median_ms": 1952.24,
+    "min_ms": 1940.58,
+    "max_ms": 1989.23
+  },
+  "full_originals_bytes": 25776733,
+  "html_parse_only_full_originals": {
+    "runs": 3,
+    "median_ms": 2007.12,
+    "min_ms": 1937.41,
+    "max_ms": 2049.34
+  },
+  "warm_cached_review_api": {
+    "runs": 20,
+    "median_ms": 6.75,
+    "min_ms": 6.66,
+    "max_ms": 6.94
+  },
+  "warm_fact_lookup_api": {
+    "runs": 20,
+    "median_ms": 2.77,
+    "min_ms": 2.5,
+    "max_ms": 15.13
+  },
+  "measured_on": "2026-12-06"
+}
