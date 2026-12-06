@@ -1,0 +1,15 @@
+.git
+.venv
+var
+docs
+tests
+.claude
+**/__pycache__
+**/.pytest_cache
+web/node_modules
+web/.next
+web/out
+web/test-results
+web/playwright-report
+web/tsconfig.tsbuildinfo
+web/next-env.d.ts
