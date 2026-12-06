@@ -21,9 +21,9 @@ COPY src/ ./src/
 RUN pip install .
 COPY data/ ./data/
 COPY --from=web /web/out ./web/out
-# Build the read model offline from the pinned excerpts and fail the image if the
-# excerpt hashes, the pinned digest, the snapshot or the golden figures disagree.
-RUN filingtrace verify-excerpts && filingtrace build && filingtrace verify \
+# Build the read model offline from the pinned excerpts (each read re-checks the excerpt's
+# SHA-256) and fail the image if the pinned digest, the snapshot or the golden figures disagree.
+RUN filingtrace build && filingtrace verify \
  && useradd --system --uid 10001 --home /app filingtrace && chown -R filingtrace /app/var
 USER filingtrace
 EXPOSE 10000

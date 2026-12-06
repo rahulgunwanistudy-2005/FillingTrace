@@ -22,8 +22,7 @@ Requires Python 3.12 and Node 20+ (Node only for the UI).
 
 ```bash
 python3.12 -m venv .venv && .venv/bin/pip install -e ".[dev]"
-.venv/bin/filingtrace verify-excerpts      # excerpt bytes match the pinned SHA-256s
-.venv/bin/filingtrace build                # extract → engine → SQLite read model → exports
+.venv/bin/filingtrace build                # extract → engine → SQLite read model → exports (excerpt SHA-256 checked on read)
 .venv/bin/filingtrace verify               # digest, snapshot and golden figures all match
 .venv/bin/filingtrace review               # roll-forward and every control in the terminal
 .venv/bin/filingtrace scenario all         # the two negative scenarios + units drift
@@ -50,6 +49,7 @@ The repository ships **byte-exact excerpts** of the two primary documents: the c
 
 ```bash
 .venv/bin/filingtrace fetch --user-agent "Your Name you@example.org"   # or SEC_USER_AGENT=...
+.venv/bin/filingtrace verify-excerpts                                  # shipped excerpts are byte-exact slices of the originals
 .venv/bin/filingtrace build --from originals                           # must produce the same digest
 .venv/bin/filingtrace pdf-crosscheck                                   # optional: needs the publisher PDFs in var/cache
 ```

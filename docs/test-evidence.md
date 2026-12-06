@@ -13,11 +13,11 @@ golden table FY2023-FY2025 -> MATCH
 checks       {'pass': 34, 'fail': 0, 'incomplete': 0, 'incomparable': 0}
 ```
 
-- `filingtrace verify-excerpts`: both excerpts match their pinned SHA-256.
+- `filingtrace verify-excerpts` (with the originals fetched): both excerpts are byte-exact slices of the pinned originals.
 - `filingtrace build --from originals`: the full SEC documents produce the **same digest** as the excerpts.
 - `filingtrace pdf-crosscheck`: all 20 activity-table values per filing, and the printed pages (116 and 124), agree with the publisher PDFs.
 - `filingtrace build` run twice: the second run reports `unchanged=True` (idempotent ingest).
-- A clean non-editable install (`pip install .` into a fresh venv, run from `/`) reproduces the same digest. This is the same sequence the Dockerfile runs.
+- A clean non-editable install (`pip install .` into a fresh venv, run from `/`, with no cached originals) reproduces the same digest with `build && verify`. This is the same sequence the Dockerfile runs, and Render's build log shows it passing.
 
 ## Python suite: 83 passed (`pytest`)
 
