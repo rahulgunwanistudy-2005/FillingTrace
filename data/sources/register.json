@@ -59,7 +59,7 @@
         "bytes": 3767625,
         "printed_page": 116,
         "pdf_page_index": 118,
-        "crosscheck": "pending"
+        "crosscheck": "agrees: all 20 activity-table values and the printed page match the HTML facts (pypdf text layer, `filingtrace pdf-crosscheck`, 2026-12-06)"
       }
     },
     {
@@ -98,7 +98,7 @@
         "bytes": 7776252,
         "printed_page": 124,
         "pdf_page_index": 126,
-        "crosscheck": "pending"
+        "crosscheck": "agrees: all 20 activity-table values and the printed page match the HTML facts (pypdf text layer, `filingtrace pdf-crosscheck`, 2026-12-06)"
       }
     }
   ]

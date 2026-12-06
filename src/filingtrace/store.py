@@ -86,10 +86,14 @@ class Store:
             raise ValueError("Refusing to store test-mode data in the true-source read model")
         digest = review["digest"]
         with closing(self._conn()) as c, c:  # single transaction
-            exists = c.execute("SELECT 1 FROM snapshots WHERE digest=?", (digest,)).fetchone() is not None
-            if not exists:
-                c.execute("INSERT INTO snapshots(digest, created_at, payload) VALUES (?,?,?)",
-                          (digest, _now(), json.dumps(review, sort_keys=True)))
+            payload = json.dumps(review, sort_keys=True)
+            row = c.execute("SELECT payload FROM snapshots WHERE digest=?", (digest,)).fetchone()
+            exists = row is not None and row[0] == payload
+            if row is not None and not exists:
+                # same facts and checks, different presentation metadata (e.g. capture route): keep latest payload
+                c.execute("UPDATE snapshots SET payload=?, created_at=? WHERE digest=?", (payload, _now(), digest))
+            if row is None:
+                c.execute("INSERT INTO snapshots(digest, created_at, payload) VALUES (?,?,?)", (digest, _now(), payload))
                 c.executemany(
                     "INSERT INTO facts(digest, key, measure, period, vintage, value, status, raw_text) VALUES (?,?,?,?,?,?,?,?)",
                     [(digest, f["key"], f["measure"], f["period"], f["vintage"], f["value"], f["status"], f["raw_text"]) for f in review["facts"]],

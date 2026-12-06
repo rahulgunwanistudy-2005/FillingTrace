@@ -27,7 +27,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = Path(os.environ.get("FILINGTRACE_DATA", ROOT / "data"))
 REGISTER_PATH = DATA_DIR / "sources" / "register.json"
 VAR_DIR = Path(os.environ.get("FILINGTRACE_VAR", ROOT / "var"))
-ORIGINALS_DIR = VAR_DIR / "cache" / "originals"
+CACHE_DIR = Path(os.environ.get("FILINGTRACE_CACHE", VAR_DIR / "cache"))
+ORIGINALS_DIR = CACHE_DIR / "originals"
 
 
 class SourceError(Exception):
