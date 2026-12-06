@@ -1,0 +1,105 @@
+{
+  "register_version": 1,
+  "issuer": {
+    "name": "JPMorgan Chase & Co.",
+    "ticker": "JPM",
+    "cik": "0000019617"
+  },
+  "disclosure": {
+    "title": "Nonaccrual loan activity",
+    "scope": "Consumer, excluding credit card, nonaccrual loans",
+    "section": "Management's discussion and analysis — Consumer Credit Portfolio — Nonaccrual loans",
+    "units": "USD millions",
+    "corroborating_table": "Nonperforming assets (consumer, excluding credit card), same page"
+  },
+  "access_policy": {
+    "host_allowlist": [
+      "www.sec.gov"
+    ],
+    "user_agent": "Required for `filingtrace fetch`: pass --user-agent or set SEC_USER_AGENT to 'Name contact@domain' as SEC's fair-access policy requires. No default identity is shipped.",
+    "rate_limit": "One request per second, sequential, two documents total (well under SEC's 10 requests/second ceiling).",
+    "cache": "Accessions are immutable: a cached original whose SHA-256 matches the register is never re-downloaded.",
+    "failure": "403/429/5xx/timeouts are reported with the status code; nothing is substituted and the last successful read model is kept.",
+    "redistribution": "The repository ships byte-exact excerpts only (the cited narrative, both tables and the page footer). Full primary documents and publisher PDFs stay in the local cache (var/, git-ignored)."
+  },
+  "sources": [
+    {
+      "source_id": "jpm-10k-fy2025",
+      "form": "10-K",
+      "fiscal_year": 2025,
+      "periods": [
+        2025,
+        2024
+      ],
+      "role": "FY2025 current year and the FY2024 comparative",
+      "accession": "0001628280-26-008131",
+      "filing_date": "2026-02-13",
+      "primary_document": "jpm-20251231.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/0001628280-26-008131-index.htm",
+      "original": {
+        "sha256": "d832ede861119bc990b8d6c75d80124d11c542853a75e8eb0455ec54d859a94d",
+        "bytes": 12927439,
+        "retrieved_on": "2026-12-06",
+        "note": "Downloaded twice from the URL above; identical SHA-256 both times."
+      },
+      "excerpt": {
+        "file": "excerpts/jpm-10k-fy2025.excerpt.html",
+        "start": 4072604,
+        "end": 4112647,
+        "sha256": "b72d8b945ae6342213d6eca9d7bc072b963915e107966656957d9f1345e771b3",
+        "bytes": 40043,
+        "capture_method": "byte-exact slice of the SEC primary document, produced by `filingtrace capture-excerpts` (see sources.compute_excerpt_range)",
+        "captured_on": "2026-12-06"
+      },
+      "publisher_pdf": {
+        "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2025/4th-quarter/corp-10k-2025.pdf",
+        "role": "Publisher copy of the same Form 10-K; used only to confirm the printed page and to cross-check values. No fact is sourced from it.",
+        "sha256": "e16cdad03ca84732dbe21b2595c112e975d5a3f27bce9f394828160275bfe79c",
+        "bytes": 3767625,
+        "printed_page": 116,
+        "pdf_page_index": 118,
+        "crosscheck": "pending"
+      }
+    },
+    {
+      "source_id": "jpm-10k-fy2024",
+      "form": "10-K",
+      "fiscal_year": 2024,
+      "periods": [
+        2024,
+        2023
+      ],
+      "role": "FY2024 current year and the FY2023 comparative",
+      "accession": "0000019617-25-000270",
+      "filing_date": "2025-02-14",
+      "primary_document": "jpm-20241231.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961725000270/jpm-20241231.htm",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/19617/000001961725000270/0000019617-25-000270-index.htm",
+      "original": {
+        "sha256": "7f0f836b7491cc179fa3ed387a9d1e1cf066567a619d8b53cb3055f68011ca89",
+        "bytes": 12849294,
+        "retrieved_on": "2026-12-06",
+        "note": "Downloaded from the URL above."
+      },
+      "excerpt": {
+        "file": "excerpts/jpm-10k-fy2024.excerpt.html",
+        "start": 4059852,
+        "end": 4100010,
+        "sha256": "1a8b1e45f5fb4701fdd432f46e72d5092665ae59d9e89fe53d8a619a533094fc",
+        "bytes": 40158,
+        "capture_method": "byte-exact slice of the SEC primary document, produced by `filingtrace capture-excerpts` (see sources.compute_excerpt_range)",
+        "captured_on": "2026-12-06"
+      },
+      "publisher_pdf": {
+        "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2024/4th-quarter/corp-10k-2024.pdf",
+        "role": "Publisher copy of the same Form 10-K; used only to confirm the printed page and to cross-check values. No fact is sourced from it.",
+        "sha256": "4df8c8007381845715ad56955a4f16c34bdc9e6df6b39a2e7e1c878c2fe0c566",
+        "bytes": 7776252,
+        "printed_page": 124,
+        "pdf_page_index": 126,
+        "crosscheck": "pending"
+      }
+    }
+  ]
+}
