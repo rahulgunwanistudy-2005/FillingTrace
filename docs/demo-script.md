@@ -1,6 +1,6 @@
 # 90-second demo script
 
-Live app: see the Render link in the README / handoff. Everything below also works offline with `filingtrace serve`.
+Live app: https://filingtrace.onrender.com. Everything below also works offline with `filingtrace serve`.
 
 **0:00 to 0:12, the claim.** Open **Review brief**. "JPMorgan's consumer, excluding credit card, nonaccrual loans rose 747 million to 4,673 in FY2025. The net flow swung by 1,024: additions up 1,281, reductions up only 257." Point at the badge: *34/34 controls pass*, digest `2c9cfc8d…`.
 

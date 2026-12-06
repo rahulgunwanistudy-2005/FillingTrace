@@ -12,6 +12,8 @@ The engine reads the SEC HTML primary documents deterministically: no OCR, no LL
 
 The FY2025 net flow swung **+1,024**. That is additions **+1,281** less reductions **+257** (a −257 effect on net). The ending balance rose 747 (747/3926 = 19.0%). All 34 controls pass on the true sources. Review digest: `2c9cfc8ddf6a4f7a64689a3f32b7ce13b58a58cf9ee13dedb0dce1e159c0f42f`.
 
+**Live:** https://filingtrace.onrender.com (Render, free plan; the first request after idle can take ~30–60 s to wake). The deployed `/api/health` reports the same digest, and the Render image build runs `filingtrace build && filingtrace verify`, so a deploy cannot go live if the figures drift.
+
 > Independent portfolio project built on public SEC filings. Not affiliated with or endorsed by JPMorgan Chase & Co. or the SEC. Not investment advice.
 
 ---
